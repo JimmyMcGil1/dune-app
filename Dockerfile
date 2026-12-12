@@ -9,8 +9,6 @@ COPY . .
 # Install dependencies inside the image
 RUN npm ci
 
-EXPOSE 8080
+EXPOSE 8080 3000
 
-RUN npm run start &
-
-CMD ["npx", "http-server"]
+CMD npm run start & npx http-server

@@ -3,18 +3,8 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Front-end origins allowed to call this API (scheme + host + port must match exactly).
-// Override with e.g. CORS_ORIGIN="http://localhost:8081,http://192.168.1.20:8080"
-const ALLOWED_ORIGINS = (
-  process.env.CORS_ORIGIN || 'http://localhost:8080,http://127.0.0.1:8080'
-).split(',');
-
 app.use((req, res, next) => {
-  const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-  }
+  res.setHeader('Access-Control-Allow-Origin', '*');
   next();
 });
 
@@ -44,5 +34,4 @@ app.get('/api/cast/:id', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`API running at http://localhost:${PORT}`);
-  console.log(`Allowed origins: ${ALLOWED_ORIGINS.join(', ')}`);
 });
